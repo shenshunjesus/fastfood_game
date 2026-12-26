@@ -6,11 +6,30 @@
   <title>速食供應鏈經營大亨</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d93829'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='34' fill='%23e5a93c'%3E%E9%80%9F%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="shortcuts.css" />
 </head>
 <body>
   <main class="fs-stage">
     <div id="player-frame" class="player-frame">
       <div id="ruffle-container" class="ruffle-container"></div>
+      <div id="shortcut-layer" slot="shortcuts" tabindex="-1" hidden>
+        <button id="open-shortcuts" type="button" aria-haspopup="dialog" aria-controls="shortcuts">快捷鍵設定</button>
+      </div>
+      <dialog id="shortcuts" aria-labelledby="shortcut-title" aria-describedby="shortcut-hint">
+        <h2 id="shortcut-title">快捷鍵設定</h2>
+        <p id="shortcut-hint">選擇要更改的動作，再按下新按鍵。</p>
+        <div id="bindings">
+          <button type="button" data-action="previous">上一個場域 <kbd></kbd></button>
+          <button type="button" data-action="next">下一個場域 <kbd></kbd></button>
+          <button type="button" data-action="toggle">開始／暫停／繼續 <kbd></kbd></button>
+        </div>
+        <p id="shortcut-message" role="status"></p>
+        <div class="shortcut-actions">
+          <button id="reset-shortcuts" type="button">還原預設值</button>
+          <button id="cancel-shortcuts" type="button">取消</button>
+          <button id="save-shortcuts" type="button">套用</button>
+        </div>
+      </dialog>
       <div id="loading-overlay" class="loading-overlay">
         <div class="spinner" aria-hidden="true"></div>
         <p>正在啟動遊戲…</p>
@@ -28,6 +47,6 @@
   </main>
 
   <script src="ruffle/ruffle.js"></script>
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

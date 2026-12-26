@@ -1,0 +1,121 @@
+/* Match Ruffle's showAll letterboxing, including native fullscreen. */
+#shortcut-layer {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100vw, calc(100vh * 660 / 410));
+  height: min(100vh, calc(100vw * 410 / 660));
+  pointer-events: none;
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+#open-shortcuts, #shortcuts button {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border: 0;
+}
+
+#open-shortcuts {
+  position: absolute;
+  pointer-events: auto;
+  left: 4.7%;
+  top: 67.56%;
+  width: 29.1%;
+  height: 8.54%;
+  border-radius: 1.55cqw;
+  font-size: 2.8cqw;
+  font-weight: 500;
+  padding: 0;
+  color: #783612;
+  background: radial-gradient(circle at 5.5% 23%, #ffb447 0 1.05cqw, transparent 1.15cqw), #fc9700;
+  box-shadow: inset -0.36cqw -0.36cqw #ff7424;
+}
+
+#shortcut-layer[data-screen="menu"] #open-shortcuts {
+  width: 23.03%;
+  height: 6.83%;
+  border-radius: 1.25cqw;
+  font-size: 2.3cqw;
+}
+
+/* Extend the bottom of the red menu around the fifth row. */
+#shortcut-layer[data-screen="menu"] #open-shortcuts::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1.55cqw -3.49cqw -3.03cqw -2.88cqw;
+  background: #d40000;
+  border: 1.2cqw solid #f00;
+  border-top: 0;
+  border-radius: 0 0 2cqw 2cqw;
+  pointer-events: none;
+}
+
+#shortcut-layer[data-screen="menu"].above-menu #open-shortcuts::before {
+  inset-block: -1.4cqw;
+  border-top: 1.2cqw solid #f00;
+  border-radius: 2cqw;
+}
+
+#open-shortcuts:hover { background-color: #ffb32e; }
+#shortcuts button:hover { filter: brightness(1.1); }
+#open-shortcuts:focus-visible, #shortcuts button:focus-visible {
+  outline: 3px solid #1264b3;
+  outline-offset: 3px;
+}
+
+#shortcuts {
+  width: min(410px, 94vw);
+  max-height: 94vh;
+  padding: 0 20px 18px;
+  color: #52250c;
+  background: #fff6da;
+  border: 4px solid #bd1007;
+  border-radius: 18px;
+  box-shadow: 0 8px 0 #58150470, 0 22px 54px #24080266;
+}
+
+#shortcuts::backdrop { background: #281200a6; }
+#shortcut-title {
+  margin: 0 -20px;
+  padding: 10px 20px 14px;
+  color: #fff2bb;
+  background: #bd1007;
+  font-size: 22px;
+}
+
+#shortcuts p { font-size: 14px; line-height: 1.5; }
+#bindings { display: grid; gap: 9px; }
+#shortcuts button {
+  color: inherit;
+  border-radius: 10px;
+  padding: 9px 14px;
+  background: #ffe09e;
+}
+
+#bindings button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  gap: 4px;
+}
+
+#bindings kbd {
+  min-width: 52px;
+  padding: 4px 10px;
+  border: 1px solid #ae6923;
+  border-bottom-width: 4px;
+  border-radius: 7px;
+  font: inherit;
+  text-align: center;
+  background: #fffaf0;
+}
+
+#bindings button[aria-pressed="true"] { background: #ffad22; }
+#shortcut-message { min-height: 1.5em; }
+.shortcut-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#shortcuts #reset-shortcuts { margin-right: auto; padding-inline: 4px; background: transparent; }
+#shortcuts #save-shortcuts { background: #bd1007; color: white; }

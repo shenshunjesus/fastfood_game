@@ -1,3 +1,6 @@
+import { addGameControls } from "./game-bridge.js";
+import { attachShortcuts } from "./shortcuts.js";
+
 (() => {
   const SWF_URL = `McDonalds_fixed.swf?v=${Date.now()}`;
 
@@ -14,6 +17,7 @@
   const guidePanel = document.getElementById("guide-panel");
 
   let player = null;
+  let detachShortcuts;
   let isMuted = true;
 
   function setStatus(message) {
@@ -77,6 +81,8 @@
     };
 
     const ruffle = window.RufflePlayer.newest();
+    detachShortcuts?.();
+    detachShortcuts = null;
     container.innerHTML = "";
     player = ruffle.createPlayer();
     player.style.width = "100%";
@@ -84,11 +90,23 @@
     container.appendChild(player);
 
     try {
-      await player.load({ url: SWF_URL });
+      const response = await fetch(SWF_URL);
+      if (!response.ok) throw new Error(`SWF HTTP ${response.status}`);
+      let data = new Uint8Array(await response.arrayBuffer());
+      try {
+        data = await addGameControls(data);
+        detachShortcuts = attachShortcuts(player);
+      } catch (err) {
+        // Keep the original mouse controls on unsupported browsers or movies.
+        console.warn("無法啟用快捷鍵，仍可使用滑鼠遊玩。", err);
+      }
+      await player.load({ data, swfFileName: "McDonalds_fixed.swf" });
       player.volume = isMuted ? 0 : 1;
       loadingOverlay.classList.add("is-hidden");
       setStatus("遊戲執行中");
     } catch (err) {
+      detachShortcuts?.();
+      detachShortcuts = null;
       console.error("Failed to load SWF:", err);
       setStatus("遊戲載入失敗，請確認開啟網頁的方式。");
       loadingOverlay.querySelector("p").textContent =
